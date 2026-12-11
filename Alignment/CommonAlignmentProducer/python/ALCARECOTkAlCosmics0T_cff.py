@@ -59,6 +59,5 @@ seqALCARECOTkAlCosmicsCosmicTF0T = cms.Sequence(ALCARECOTkAlCosmicsCosmicTF0T)
 seqALCARECOTkAlCosmicsRegional0T = cms.Sequence(ALCARECOTkAlCosmicsRegional0T)
 seqALCARECOTkAlCosmicsDuringCollisions0T = cms.Sequence(ALCARECOTkAlCosmicsDuringCollisions0T)
 
-# Phase-2: Temporarily patch ALCARECOTkAlCosmicsRegional and ALCARECOTkAlCosmicsDuringCollisions0T to load a working Phase-2 collection
+# Phase-2: Temporarily patch ALCARECOTkAlCosmicsRegional to load a working Phase-2 collection
 phase2_tracker.toModify(ALCARECOTkAlCosmicsRegional0T, src = "ctfWithMaterialTracksP5")
-phase2_tracker.toModify(ALCARECOTkAlCosmicsDuringCollisions0T, src = "ctfWithMaterialTracksP5")

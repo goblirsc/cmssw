@@ -83,10 +83,8 @@ reconstructionCosmicsTask = cms.Task(localReconstructionCosmicsTask,
 # ugly hack
 # for the time being remove all tasks related to tracking
 phase2_tracker.toReplaceWith(reconstructionCosmicsTask,reconstructionCosmicsTask.copyAndExclude([beamhaloTracksTask,
-                                                                                                 cosmicDCTracksSeqTask,
                                                                                                  regionalCosmicTracksTask,
-                                                                                                 metrecoCosmicsTask,
-                                                                                                 muonsCosmicsTask]))
+                                                                                                 metrecoCosmicsTask ]))
 
 from Configuration.Eras.Modifier_phase2_hgcal_cff import phase2_hgcal
 _phase2HGALRecoTask = reconstructionCosmicsTask.copy()
@@ -107,23 +105,22 @@ logErrorHarvester.includeModules = cms.untracked.vstring(sorted(set(_modulesInRe
 reconstructionCosmics_HcalNZSTask = cms.Task(localReconstructionCosmics_HcalNZSTask,
                                              beamhaloTracksTask,
                                              jetsCosmicsTask,
-                                             muonsCosmicsTask,
                                              regionalCosmicTracksTask,
                                              cosmicDCTracksSeqTask,
                                              metrecoCosmicsTask,
                                              egammaCosmicsTask,
                                              logErrorHarvester)
 
-phase2_tracker.toReplaceWith(reconstructionCosmics_HcalNZSTask,reconstructionCosmics_HcalNZSTask.copyAndExclude([beamhaloTracksTask,cosmicDCTracksSeqTask,regionalCosmicTracksTask]))
+phase2_tracker.toReplaceWith(reconstructionCosmics_HcalNZSTask,reconstructionCosmics_HcalNZSTask.copyAndExclude([beamhaloTracksTask,regionalCosmicTracksTask]))
 reconstructionCosmics_HcalNZS = cms.Sequence(reconstructionCosmics_HcalNZSTask)
 
 reconstructionCosmics_woTkBHMTask = cms.Task(localReconstructionCosmicsTask,
                                              jetsCosmicsTask,
-                                             muonsCosmicsTask,
                                              regionalCosmicTracksTask,
                                              cosmicDCTracksSeqTask,
                                              metrecoCosmicsTask,
                                              egammaCosmicsTask)
 
-phase2_tracker.toReplaceWith(reconstructionCosmics_woTkBHMTask,reconstructionCosmics_woTkBHMTask.copyAndExclude([beamhaloTracksTask,cosmicDCTracksSeqTask,regionalCosmicTracksTask]))  
+phase2_tracker.toReplaceWith(reconstructionCosmics_woTkBHMTask,reconstructionCosmics_woTkBHMTask.copyAndExclude([
+                    beamhaloTracksTask,regionalCosmicTracksTask]))  
 reconstructionCosmics_woTkBHM = cms.Sequence(reconstructionCosmics_woTkBHMTask)

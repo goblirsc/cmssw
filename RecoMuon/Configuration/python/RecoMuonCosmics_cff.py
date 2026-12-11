@@ -9,6 +9,7 @@ from RecoMuon.MuonSeedGenerator.CosmicMuonSeedProducer_cfi import *
 
 # Stand alone muon track producer
 from RecoMuon.CosmicMuonProducer.cosmicMuons_cff import *
+from Configuration.Eras.Modifier_phase2_tracker_cff import phase2_tracker
 
 # Global muon track producer
 from RecoMuon.CosmicMuonProducer.globalCosmicMuons_cff import *
@@ -334,5 +335,6 @@ muonRecoGRTask = cms.Task(muonrecoforcosmicsTask,
                           muonrecoforcosmicsNoRPCTask,
                           muonrecoforsplitcosmicsTask,
                           muonRecoLHCTask)
+phase2_tracker.toReplaceWith(muonRecoGRTask,muonRecoGRTask.copyAndExclude([muonrecoBeamHaloEndCapsOnlyTask]))
 muonRecoGR = cms.Sequence(muonRecoGRTask)
 #######################################################################################################################
